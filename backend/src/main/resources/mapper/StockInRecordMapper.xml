@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electronic.infrastructure.persistence.mapper.StockInRecordMapper">
+    <resultMap id="StockInRecordResultMap" type="com.electronic.domain.model.StockInRecord">
+        <id property="id" column="id"/>
+        <result property="componentTypeId" column="component_type_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="purchaseDate" column="purchase_date"/>
+        <result property="purchaser" column="purchaser"/>
+    </resultMap>
+
+    <select id="findById" resultMap="StockInRecordResultMap">
+        SELECT * FROM stock_in_record WHERE id = #{id}
+    </select>
+
+    <select id="findByComponentTypeId" resultMap="StockInRecordResultMap">
+        SELECT * FROM stock_in_record WHERE component_type_id = #{componentTypeId}
+        ORDER BY purchase_date DESC
+    </select>
+
+    <select id="findAll" resultMap="StockInRecordResultMap">
+        SELECT * FROM stock_in_record ORDER BY purchase_date DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO stock_in_record (component_type_id, quantity, purchase_date, purchaser)
+        VALUES (#{componentTypeId}, #{quantity}, #{purchaseDate}, #{purchaser})
+    </insert>
+</mapper>
+

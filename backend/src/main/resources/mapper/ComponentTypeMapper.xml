@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electronic.infrastructure.persistence.mapper.ComponentTypeMapper">
+    <resultMap id="ComponentTypeResultMap" type="com.electronic.domain.model.ComponentType">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="model" column="model"/>
+        <result property="supplierId" column="supplier_id"/>
+        <result property="unitPrice" column="unit_price"/>
+        <result property="image" column="image"/>
+        <result property="parameters" column="parameters"/>
+    </resultMap>
+
+    <select id="findById" resultMap="ComponentTypeResultMap">
+        SELECT * FROM component_type WHERE id = #{id}
+    </select>
+
+    <select id="findByModel" resultMap="ComponentTypeResultMap">
+        SELECT * FROM component_type WHERE model = #{model}
+    </select>
+
+    <select id="findAll" resultMap="ComponentTypeResultMap">
+        SELECT * FROM component_type
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO component_type (name, model, supplier_id, unit_price, image, parameters)
+        VALUES (#{name}, #{model}, #{supplierId}, #{unitPrice}, #{image}, #{parameters})
+    </insert>
+
+    <update id="update">
+        UPDATE component_type
+        SET name = #{name}, model = #{model}, supplier_id = #{supplierId},
+            unit_price = #{unitPrice}, image = #{image}, parameters = #{parameters}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM component_type WHERE id = #{id}
+    </delete>
+</mapper>
+

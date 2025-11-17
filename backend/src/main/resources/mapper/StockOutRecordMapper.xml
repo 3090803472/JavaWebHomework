@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electronic.infrastructure.persistence.mapper.StockOutRecordMapper">
+    <resultMap id="StockOutRecordResultMap" type="com.electronic.domain.model.StockOutRecord">
+        <id property="id" column="id"/>
+        <result property="componentTypeId" column="component_type_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="takeDate" column="take_date"/>
+        <result property="taker" column="taker"/>
+    </resultMap>
+
+    <select id="findById" resultMap="StockOutRecordResultMap">
+        SELECT * FROM stock_out_record WHERE id = #{id}
+    </select>
+
+    <select id="findByComponentTypeId" resultMap="StockOutRecordResultMap">
+        SELECT * FROM stock_out_record WHERE component_type_id = #{componentTypeId}
+        ORDER BY take_date DESC
+    </select>
+
+    <select id="findAll" resultMap="StockOutRecordResultMap">
+        SELECT * FROM stock_out_record ORDER BY take_date DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO stock_out_record (component_type_id, quantity, take_date, taker)
+        VALUES (#{componentTypeId}, #{quantity}, #{takeDate}, #{taker})
+    </insert>
+</mapper>
+

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electronic.infrastructure.persistence.mapper.InventoryMapper">
+    <resultMap id="InventoryResultMap" type="com.electronic.domain.model.Inventory">
+        <result property="componentTypeId" column="component_id"/>
+        <result property="componentName" column="name"/>
+        <result property="componentModel" column="model"/>
+        <result property="currentStock" column="current_stock"/>
+        <result property="totalIn" column="total_in"/>
+        <result property="totalOut" column="total_out"/>
+    </resultMap>
+
+    <select id="getCurrentStock" resultType="java.lang.Integer">
+        SELECT
+            (IFNULL(SUM(si.quantity), 0) - IFNULL(SUM(so.quantity), 0)) AS current_stock
+        FROM component_type c
+        LEFT JOIN stock_in_record si ON si.component_type_id = c.id
+        LEFT JOIN stock_out_record so ON so.component_type_id = c.id
+        WHERE c.id = #{componentTypeId}
+    </select>
+
+    <select id="getAllInventory" resultMap="InventoryResultMap">
+        SELECT
+            c.id AS component_id,
+            c.name,
+            c.model,
+            IFNULL(SUM(si.quantity), 0) AS total_in,
+            IFNULL(SUM(so.quantity), 0) AS total_out,
+            (IFNULL(SUM(si.quantity), 0) - IFNULL(SUM(so.quantity), 0)) AS current_stock
+        FROM component_type c
+        LEFT JOIN stock_in_record si ON si.component_type_id = c.id
+        LEFT JOIN stock_out_record so ON so.component_type_id = c.id
+        GROUP BY c.id, c.name, c.model
+        ORDER BY c.id
+    </select>
+
+    <select id="getInventoryHistory" resultMap="InventoryResultMap">
+        SELECT
+            c.id AS component_id,
+            c.name,
+            c.model,
+            IFNULL(SUM(si.quantity), 0) AS total_in,
+            IFNULL(SUM(so.quantity), 0) AS total_out,
+            (IFNULL(SUM(si.quantity), 0) - IFNULL(SUM(so.quantity), 0)) AS current_stock
+        FROM component_type c
+        LEFT JOIN stock_in_record si ON si.component_type_id = c.id
+        LEFT JOIN stock_out_record so ON so.component_type_id = c.id
+        WHERE c.id = #{componentTypeId}
+        GROUP BY c.id, c.name, c.model
+    </select>
+</mapper>
+

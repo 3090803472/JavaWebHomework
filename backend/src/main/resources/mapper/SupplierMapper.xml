@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.electronic.infrastructure.persistence.mapper.SupplierMapper">
+    <resultMap id="SupplierResultMap" type="com.electronic.domain.model.Supplier">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="address" column="address"/>
+        <result property="phone" column="phone"/>
+    </resultMap>
+
+    <select id="findById" resultMap="SupplierResultMap">
+        SELECT * FROM supplier WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="SupplierResultMap">
+        SELECT * FROM supplier
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO supplier (name, address, phone)
+        VALUES (#{name}, #{address}, #{phone})
+    </insert>
+
+    <update id="update">
+        UPDATE supplier
+        SET name = #{name}, address = #{address}, phone = #{phone}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM supplier WHERE id = #{id}
+    </delete>
+</mapper>
+
